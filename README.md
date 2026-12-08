@@ -11,7 +11,7 @@ A simple fitness tracker website that lets users log workouts, view workout stat
 - Forms with text inputs, number inputs, radio buttons, and dropdown menus
 - List for displaying achievement badges
 - Embedded media (workout inspiration videos)
-- Semantic elements such as header, footer, and nav
+- Semantic elements (i.e. header, footer, and nav)
 
 ### CSS Features
 - Custom color scheme and styling
