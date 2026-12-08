@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Log</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff5f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #ffd1dc;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .navbar {
+
+            background-color: #ffd1dc;
+            display: flex;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            width: 33%;
+        }
+
+        .navbar a:hover {
+            background-color: white;
+            color: #ffd1dc
+        }
+
+        @media screen and (max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff69b4;
+        }
+
+        form, #workoutStats {
+            background-color: white;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        label {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ffd1dc;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #workoutStats h3 {
+            color: #ff69b4;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #ffd1dc;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 20px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            form, #workoutStats {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .workoutInspo {
+            background-color: white;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .workoutInspo h2 {
+            color: #ff69b4;
+        }
+
+        .videoContainer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .videoContainer iframe {
+            width: 280px;
+            height: 160px;
+            border: none;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .videoContainer {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .videoContainer iframe {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Fitness Tracker</h1>
+    </header>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="tracker.html">Workout Log</a>
+        <a href="motivation.html">Trivia</a>
+    </div>
+
+    <h2>Log a Workout</h2>
+    <form id="workoutForm">
+
+        <label for="workoutName">Workout Name:</label>
+        <input type="text" id="workoutName" name="workoutName" required>
+        <br>
+        <br>
+
+        <label for="trainingType">Type:</label>
+        <select id="trainingType" required>
+            <option value="">Select Workout Type</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Strength">Strength Training</option>
+            <option value="Flexibility">Flexibility</option>
+        </select>
+        <br>
+        <br>
+
+        <label for="duration">Duration (minutes):</label>
+        <input type="number" id="duration" name="duration" required>
+        <br>
+        <br>
+
+        <label>Difficulty:</label>
+        <br>
+        <input type="radio" name="difficulty" value="low intensity" checked> Low Intensity
+        <input type="radio" name="difficulty" value="high intensity"> High Intensity
+        <br>
+        <br>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" required>
+        <br>
+        <br>
+
+        <button type="submit">Add Workout</button>
+    </form>
+
+    <div id="workoutStats">
+    </div>
+
+    <div class="workoutInspo">
+        <h2>Workout Inspo</h2>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Eml2xnoLpYE?si=DER91mp5EkPVY-gq"
+            title="25 min flexibility" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/LhhWNixj5zE?si=mId69hCOkdOufJ5a"
+            title="30 min strength training" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/s5BJ30AIErM?si=7yLzAtM1zTJuVgHb"
+            title="30 min cardio" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    </div>
+
+
+
+    <footer>
+        <h3>Fitness Tracker</h3>
+
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="tracker.html">Workout Log</a> |
+            <a href="motivation.html">Trivia
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
+        document.getElementById("workoutForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            let workoutName = document.getElementById("workoutName").value.trim();
+            let trainingType = document.getElementById("trainingType").value;
+            let duration = Number(document.getElementById("duration").value);
+            let date = document.getElementById("date").value;
+            let difficulty = document.querySelector('input[name="difficulty"]:checked').value;
+
+            if (workoutName === "") {
+                alert("Please enter your workout name");
+                return;
+            }
+
+            if (trainingType === "") {
+                alert("Please select a workout type");
+                return;
+            }
+
+            const workout = {
+                workoutName,
+                trainingType,
+                duration,
+                difficulty,
+                date
+            };
+
+            workouts.push(workout);
+            localStorage.setItem("workouts", JSON.stringify(workouts));
+            updateWorkoutStats();
+            alert("workout added successfully!");
+            document.getElementById("workoutForm").reset();
+
+        });
+
+
+        function updateWorkoutStats() {
+            const totalWorkouts = workouts.length;
+            let totalMinutes = 0;
+
+            for (let workout of workouts) {
+                totalMinutes += Number(workout.duration);
+            }
+
+            let averageDuration = 0;
+
+            if (workouts.length > 0) {
+                averageDuration = totalMinutes / workouts.length;
+            }
+
+            const typeCount = {};
+
+            for (let workout of workouts) {
+
+                if (typeCount[workout.trainingType]) {
+                    typeCount[workout.trainingType]++;
+                } else {
+                    typeCount[workout.trainingType] = 1;
+                }
+
+            }
+
+            let mostCommonType = "";
+            let highestCount = 0;
+
+            for (let type in typeCount) {
+
+                if (typeCount[type] > highestCount) {
+                    highestCount = typeCount[type];
+                    mostCommonType = type;
+                }
+
+            }
+
+            document.getElementById("workoutStats").innerHTML = `<h3>Your Stats</h3> <br> <p>Most Common Workout Type: ${mostCommonType}</p> <br> <p>Average Time: ${averageDuration}</p> <br> <p>Total Workouts Logged: ${totalWorkouts}</p>`;
+
+        }
+        updateWorkoutStats();
+    </script>
+
+</body>
+
+</html>

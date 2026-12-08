@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motivation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff5f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #ffd1dc;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .navbar {
+
+            background-color: #ffd1dc;
+            display: flex;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            width: 33%;
+        }
+
+        .navbar a:hover {
+            background-color: white;
+            color: #ffd1dc
+        }
+
+        @media screen and (max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff69b4;
+        }
+
+        footer {
+            background-color: #ffd1dc;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 20px;
+        }
+
+        #triviaBox {
+
+            background-color: white;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+
+        }
+
+        button {
+
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+
+            background-color: #ff69b4;
+            color: white;
+
+            border: none;
+            border-radius: 10px;
+
+            cursor: pointer;
+
+        }
+
+        button:hover {
+
+            background-color: #ff85c1;
+
+        }
+
+        #nextbutton {
+            background-color: #ff85c1;
+        }
+
+        #nextbutton:hover {
+            background-color: #ff69b4;
+        }
+
+        #result {
+
+            font-weight: bold;
+            color: #ff69b4;
+
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Fitness Tracker</h1>
+    </header>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="tracker.html">Workout Log</a>
+        <a href="motivation.html">Trivia</a>
+    </div>
+    <h2> Daily Motivational Quote Trivia </h2>
+
+    <div id="triviaBox">
+
+        <h3>Who said this quote?</h3>
+
+        <p id="quoteDisplay">
+            Loading quote...
+        </p>
+
+        <div id="choices"></div>
+
+        <p id="result"></p>
+
+        <p>
+            Score:
+            <span id="score">0</span>
+        </p>
+
+
+        <button id="nextbutton">
+            Next Question
+        </button>
+
+    </div>
+
+    <footer>
+        <h3>Fitness Tracker</h3>
+
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="tracker.html">Workout Log</a> |
+            <a href="motivation.html">Trivia
+            </a>
+        </p>
+    </footer>
+
+    <script>
+
+        let quotes = [];
+
+        let currentQuote;
+
+        let score =
+            Number(localStorage.getItem("triviaScore")) || 0;
+
+        document.getElementById("score").textContent = score;
+
+        fetch("quote.json")
+            .then(response => response.json())
+            .then(data => {
+
+                quotes = data;
+
+                loadQuestion();
+
+            });
+
+        function loadQuestion() {
+
+            let randomIndex = Math.floor(Math.random() * quotes.length);
+
+            currentQuote = quotes[randomIndex];
+
+            document.getElementById("quoteDisplay").textContent = currentQuote.quote;
+
+            generateChoices();
+
+        }
+
+        function generateChoices() {
+
+            let choices = [currentQuote.author];
+
+            while (choices.length < 4) {
+
+                let randomAuthor = quotes[Math.floor(Math.random() * quotes.length)].author;
+
+                if (!choices.includes(randomAuthor)) {
+
+                    choices.push(randomAuthor);
+
+                }
+
+            }
+
+            choices.sort(() => Math.random() - 0.5);
+
+            let buttonsHTML = "";
+
+            for (let author of choices) {
+
+                buttonsHTML += `<button class="choiceBtn" onclick="checkAnswer('${author}')"> ${author} </button>`;
+
+            }
+
+            document.getElementById("choices").innerHTML = buttonsHTML;
+
+        }
+
+        function checkAnswer(selectedAuthor) {
+
+            if (selectedAuthor === currentQuote.author) {
+
+                document.getElementById("result").textContent = "Correct!";
+                score++;
+                localStorage.setItem("triviaScore", score);
+                document.getElementById("score").textContent = score;
+
+            }
+
+            else {
+
+                document.getElementById("result").textContent = `Incorrect. The answer was ${currentQuote.author}`;
+
+            }
+
+            document.getElementById("nextbutton").disabled = false;
+
+        }
+
+        document.getElementById("nextbutton")
+            .addEventListener("click", function () {
+
+                document.getElementById("result").textContent = "";
+
+                this.disabled = true;
+
+                loadQuestion();
+
+            });
+
+    </script>
+</body>
+
+</html>

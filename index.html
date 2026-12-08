@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff5f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #ffd1dc;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .navbar {
+
+            background-color: #ffd1dc;
+            display: flex;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            width: 33%;
+        }
+
+        .navbar a:hover {
+            background-color: white;
+            color: #ffd1dc
+        }
+
+        @media screen and (max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff69b4;
+        }
+
+        h3 {
+            color: #ff69b4;
+        }
+
+        .intro {
+            text-align: center;
+        }
+
+        .flexcontainer {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .stat {
+            background-color: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .stat p {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff69b4;
+            margin: 10px 0;
+        }
+
+        .quote {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .badgeSection {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .badgeSection ul {
+            padding-left: 20px;
+        }
+
+        footer {
+            background-color: #ffd1dc;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 20px;
+        }
+
+        @media screen and (max-width: 1000px) {
+
+            .statsContainer {
+                flex-direction: column;
+            }
+
+            .statCard {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Fitness Tracker</h1>
+    </header>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="tracker.html">Workout Log</a>
+        <a href="motivation.html">Trivia</a>
+    </div>
+    <h2>Welcome to my Motivational Fitness Tracker</h2>
+    <p class="intro">Track your workouts, earn achievement badges, and stay motivated on your fitness journey!</p>
+    <!--Want to only show stats once "logged in" or find a way so that this starts as 0 if the person never been on the site before and it remembers -->
+    <div class="flexcontainer">
+        <div class="stat">
+            <h3>Workouts Logged</h3>
+            <p id="workoutCount">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Total Minutes</h3>
+            <p id="totalMinutes">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Current Wellness Score</h3>
+            <p id="wellnessScore">0</p>
+        </div>
+
+    </div>
+
+    <!--stole from lab 12 but removed button to only update on reload-->
+    <div class="quote">
+        <h2>🌟 Daily Motivational Quote 🌟</h2>
+
+        <blockquote id="quoteText">Loading...</blockquote>
+
+        <p id="quoteAuthor"></p>
+
+        <script src="quote.js" defer></script>
+    </div>
+
+    <div class="badgeSection">
+        <h3>Achievement Badges</h3>
+        <ul id="badges">
+            <li>Earn badges by logging your workouts!!</li>
+        </ul>
+    </div>
+
+    <footer>
+        <h3 style="color: white;">Fitness Tracker</h3>
+        
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="tracker.html">Workout Log</a> |
+            <a href="motivation.html">Trivia
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
+        let workoutCount = workouts.length;
+
+        let totalMinutes = 0;
+        for (let workout of workouts) {
+            totalMinutes += Number(workout.duration);
+        }
+
+        let longestWorkout = 0;
+        for(let workout of workouts){
+            if (Number(workout.duration) > longestWorkout){
+                longestWorkout = Number(workout.duration);
+            }
+        }
+
+        document.getElementById("workoutCount").textContent = workoutCount;
+        document.getElementById("totalMinutes").textContent = totalMinutes;
+
+        let wellnessScore = totalMinutes + (workoutCount * 10);
+        document.getElementById("wellnessScore").textContent = wellnessScore;
+
+        let badges = [];
+
+        if (workoutCount >= 1) {
+            badges.push("First Workout 👍");
+        }
+
+        if (totalMinutes >= 1000) {
+            badges.push("1000 Minutes Logged 🏋️");
+        }
+
+        if (longestWorkout > 60){
+            badges.push("Beast Mode Unlocked 👹")
+        }
+
+        if (workoutCount >= 10) {
+            badges.push("10 Workouts! 😲");
+        }
+
+        if (workoutCount >= 50) {
+            badges.push("50 Workouts 🫪");
+        }
+
+        if (workoutCount >= 100) {
+            badges.push("Workout Warrior 💪");
+        }
+
+        if (badges.length > 0) {
+            document.getElementById("badges").innerHTML = badges.map(badge => `<li>${badge}</li>`).join("");
+        }
+
+    </script>
+</body>
+
+</html>
