@@ -1,6 +1,6 @@
 ## final-web-dev-project
 
-###Summary
+### Summary
 
 A simple fitness tracker website that lets users log workouts, view workout statistics, earn achievement badges, read motivational quotes, and play a daily quote trivia game. The project was built using HTML, CSS, and JavaScript.
 
